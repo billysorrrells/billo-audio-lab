@@ -1,0 +1,12 @@
+[package]
+name = "billo-audio-analysis"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "audio_analysis"
+path = "src/lib.rs"
+
+[[bin]]
+name = "analyze"
+path = "src/bin/analyze.rs"

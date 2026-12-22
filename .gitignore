@@ -11,3 +11,6 @@ staging/
 .DS_Store
 __pycache__/
 *.pyc
+
+# local search index (regenerable)
+*.db

@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://billo.audio/schemas/audio_analysis.schema.json",
+  "title": "BilloAudioAnalysis v0.2 (BS.1770 + true peak)",
+  "type": "object",
+  "required": [
+    "file",
+    "sample_rate",
+    "channels",
+    "frames",
+    "analysis_version"
+  ],
+  "properties": {
+    "file": {
+      "type": "string"
+    },
+    "sample_rate": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "channels": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "frames": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "duration_sec": {
+      "type": "number",
+      "minimum": 0
+    },
+    "peak_dbfs": {
+      "type": "number"
+    },
+    "rms_dbfs": {
+      "type": "number"
+    },
+    "crest_factor_db": {
+      "type": "number"
+    },
+    "clipping_samples": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "silence_ratio": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "spectral_peak_hz": {
+      "type": "number",
+      "minimum": 0
+    },
+    "spectral_peak_mag": {
+      "type": "number",
+      "minimum": 0
+    },
+    "spectral_centroid_hz": {
+      "type": "number",
+      "minimum": 0
+    },
+    "analysis_version": {
+      "type": "string"
+    },
+    "loudness_note": {
+      "type": "string"
+    },
+    "channel_metrics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/channel"
+      }
+    },
+    "lufs_integrated": {
+      "type": "number"
+    },
+    "lufs_momentary_max": {
+      "type": "number"
+    },
+    "lufs_short_term_max": {
+      "type": "number"
+    },
+    "true_peak_dbfs": {
+      "type": "number"
+    },
+    "loudness_standard": {
+      "type": "string"
+    },
+    "true_peak_note": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "channel": {
+      "type": "object",
+      "required": [
+        "channel",
+        "peak_dbfs",
+        "rms_dbfs",
+        "crest_factor_db"
+      ],
+      "properties": {
+        "channel": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "peak_dbfs": {
+          "type": "number"
+        },
+        "rms_dbfs": {
+          "type": "number"
+        },
+        "dc_offset": {
+          "type": "number"
+        },
+        "crest_factor_db": {
+          "type": "number"
+        },
+        "clipping_samples": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lufs_approx": {
+          "type": "number"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "roles": {
+    "owner": ["read:all", "write:all", "delete:all", "deploy:staging", "deploy:production"],
+    "engineer": ["read:all", "write:code", "write:measurements", "deploy:staging"],
+    "reviewer": ["read:all", "write:review"],
+    "student": ["read:public", "write:own_attempts"]
+  },
+  "tools": {
+    "search_evidence": "read",
+    "get_concept": "read",
+    "get_audio_asset": "read",
+    "analyze_audio": "compute_non_destructive",
+    "compare_audio": "compute_non_destructive",
+    "validate_chain": "read",
+    "render_chain": "create_new_artifact",
+    "append_experiment": "append",
+    "append_agent_run": "append"
+  }
+}

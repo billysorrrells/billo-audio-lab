@@ -1,0 +1,13 @@
+# build artifacts (recreatable — keep on disk, keep out of git)
+target/
+crates/audio-analysis/target/
+
+# local staging + archives
+*.zip
+.drive-bundle/
+staging/
+
+# editor / OS cruft
+.DS_Store
+__pycache__/
+*.pyc

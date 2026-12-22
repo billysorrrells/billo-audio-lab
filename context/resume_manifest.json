@@ -1,0 +1,142 @@
+{
+  "project": "billo-audio-lab",
+  "generated_at": "2026-12-14T05:12:39.626301+00:00",
+  "status": "vertical_slice_implemented_and_reference_validated",
+  "artifacts": [
+    {
+      "path": "Cargo.toml",
+      "sha256": "03c8600bfce0ebfb0119c023d4b1b637d90918b2bc52a4c51bfe2d26e1bf1b5e",
+      "bytes": 63
+    },
+    {
+      "path": "README.md",
+      "sha256": "a68af97d2f6a28a59a1010a6171261cbb5aa09164c871b51f2d0726d70356511",
+      "bytes": 1614
+    },
+    {
+      "path": "crates/audio-analysis/src/lib.rs",
+      "sha256": "c18447992382ccd85321fee44a3004daa0dce1abb69ed989803d3dc08b41fd17",
+      "bytes": 13179
+    },
+    {
+      "path": "crates/audio-analysis/src/bin/analyze.rs",
+      "sha256": "a153407a658dc76318543d014530865c2d5859b39ca743c9570c313eb6767928",
+      "bytes": 2924
+    },
+    {
+      "path": "crates/audio-analysis/tests/analysis.rs",
+      "sha256": "736e573c6ee22d5ba45800a3b6404f20393cc2fbf06acb00c57a24a636f1718d",
+      "bytes": 2448
+    },
+    {
+      "path": "schemas/audio_analysis.schema.json",
+      "sha256": "d0ce41e23de1a06b7c6a0d116d726da7517aaab31b0c20b8be86628a2b637fc1",
+      "bytes": 2474
+    },
+    {
+      "path": "schemas/concept.schema.json",
+      "sha256": "c209bea79e82f9df2d06bb64281696ba7e7be5a7a3537d1acfce3eea7ce5eb04",
+      "bytes": 1049
+    },
+    {
+      "path": "schemas/chain_graph.schema.json",
+      "sha256": "1d5f93ed3f5afcd32dc011b0c0e15595080a5e82a5d7dada4848a86124a50ba1",
+      "bytes": 1242
+    },
+    {
+      "path": "knowledge/concepts.jsonl",
+      "sha256": "829037185c042098406a957e1aad053716e1f3b2b142f53110950cbdf46e9085",
+      "bytes": 9072
+    },
+    {
+      "path": "eval/gold_cases.jsonl",
+      "sha256": "0efa5a141a0f09e779f5fc1bc6ac14f12ae378ba72dca4e44695049b1030a504",
+      "bytes": 2841
+    },
+    {
+      "path": "eval/run_eval.py",
+      "sha256": "2617268b2ca765624442143fc3245184db2fe504294193bb42df7126cfd0dc91",
+      "bytes": 1906
+    },
+    {
+      "path": "services/retrieval/build_index.py",
+      "sha256": "b779d94eec3c3deb703ca7d241b3ff81357047343fd0205ecd5684a769031d31",
+      "bytes": 1137
+    },
+    {
+      "path": "services/retrieval/search.py",
+      "sha256": "10a01875c4f41d36ed14051a79c9f79da2d72abc1fe13e3899b936a89a138c16",
+      "bytes": 1008
+    },
+    {
+      "path": "db/migrations/0001_audio_lab.sql",
+      "sha256": "92b8fcd82c5f95fd92e803cafe5bffdff59142d98c7c4e5da35e3ff7fdf4c906",
+      "bytes": 4132
+    },
+    {
+      "path": "apps/audio-lab/index.html",
+      "sha256": "aa64ef7e8517a66d427bfae3a7b81cba9432730dcb9a61f99333dbd653fb0c8e",
+      "bytes": 12485
+    },
+    {
+      "path": "context/BOOTSTRAP.md",
+      "sha256": "1d6001a671074e97a087f9f925e013e04fa2be5cf000b730afc38f2f7f187251",
+      "bytes": 1222
+    },
+    {
+      "path": "context/project_state.json",
+      "sha256": "01415f69094ef9edd8316187633e3b4500a83d76c4536ee2486d16953682ec65",
+      "bytes": 1400
+    },
+    {
+      "path": "reports/vertical_slice.md",
+      "sha256": "aa91e6c14a5ed559347be4972d7d9314947f74fa2d86f684ceb1a065ee14d0de",
+      "bytes": 2064
+    },
+    {
+      "path": "audit/agent_runs.jsonl",
+      "sha256": "89c0471ce19e269ec9dab150427586231d8f22b22d356acd9632aa52ff7b874e",
+      "bytes": 2330
+    },
+    {
+      "path": "security/threat_model.md",
+      "sha256": "57b8f497d214a66a26a7d4936bf1e52fb23e2f7197fa83a6000ddf2459cc297f",
+      "bytes": 1094
+    },
+    {
+      "path": "docs/architecture.md",
+      "sha256": "7b9081744169aedfba08d92596c8f1d69b86b8a040e025a66fa481bae71fa085",
+      "bytes": 1060
+    },
+    {
+      "path": "docs/runbook.md",
+      "sha256": "f58a2d8702a5e565868048d0276f05d1ae9e2d67bb61a20cde645fa992d0c076",
+      "bytes": 686
+    }
+  ],
+  "tests": {
+    "command": "cargo test",
+    "result": "11 passed, 0 failed"
+  },
+  "reference_validation": {
+    "sine_integrated": {
+      "ours": -27.09,
+      "ffmpeg": -27.1
+    },
+    "gate_integrated": {
+      "ours": -9.36,
+      "ffmpeg": -9.4
+    },
+    "sine_true_peak": {
+      "ours": -24.07,
+      "ffmpeg": -24.1
+    }
+  },
+  "browser": "https://billo-tune.netlify.app/audio-lab/",
+  "next": [
+    "official BS.1770 test signals",
+    "LRA time series",
+    "licensed corpus",
+    "hosted retrieval"
+  ]
+}

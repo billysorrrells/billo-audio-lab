@@ -1,0 +1,19 @@
+{
+  "as_of": "2026-12-13",
+  "source": "prior-session mixing inventory + this-session repo reconciliation",
+  "workflow": [
+    { "stage": "record", "state": "inventoried", "evidence": "Mutant catalog (originals 4,873; session_tracks 505; beat_stem 5,557 Demucs)", "note": "mics/rooms/devices not verified this session" },
+    { "stage": "edit", "state": "inventoried", "evidence": "player.items 284; song_versions 29; 13 Dec mixes (Splvsh, Take You Down, Almost 2) v0/v1", "note": "DAW identity/version unknown this session" },
+    { "stage": "mix", "state": "inventoried", "evidence": "engineer_chains 6; billo-radio-mix mix.py; Mutant Voice Mixer plan()/stacks", "note": "billo-radio-mix skill only in backup on Five Drive" },
+    { "stage": "master", "state": "partially present", "evidence": "billo-master profiles rap -9.5 / streaming -14 / club -8 at -1 dBTP (reported in prior seed, repo not located)", "note": "billo-master repo NOT found; profiles cited from prior seed, unverified" },
+    { "stage": "render/archive", "state": "inventoried", "evidence": "master_jobs 140; BILLO storage (billo-audio-lab plan render)", "note": "none" }
+  ],
+  "capability_matrix_summary": {
+    "read": "verified (DB, files, GitHub)",
+    "write": "verified (BILLO schema writes, workspace files)",
+    "execute": "verified (cargo, python3, ffmpeg via prior runs)",
+    "audio_playback": "unverified this session",
+    "deploy": "unverified this session (no staging deploy)",
+    "studio_hardware": "unavailable this session"
+  }
+}

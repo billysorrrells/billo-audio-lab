@@ -1,0 +1,40 @@
+{
+  "project": "billo-audio-lab",
+  "as_of": "2026-12-13",
+  "status": "vertical_slice_implemented_and_reference_validated",
+  "completed": [
+    "Rust core: WAV PCM16/24/32 + float32, peak/RMS/DC/crest/clipping/silence, FFT spectrum, centroid",
+    "BS.1770-4 K-weighting + gating: integrated, momentary max, short-term max",
+    "4x polyphase true-peak estimate",
+    "11 unit tests passing",
+    "CLI analyze v0.2 JSON",
+    "3 JSON schemas",
+    "10 concept cards",
+    "10 gold eval cases + eval harness",
+    "FTS5 retrieval index + search CLI",
+    "audio_lab schema (10 tables) + 8 seeded concepts in BILLO",
+    "browser analyzer with LUFS + true peak, deployed"
+  ],
+  "tested": [
+    "cargo test: 11 passed, 0 failed",
+    "sine1k integrated -27.09 vs ffmpeg -27.1",
+    "gate fixture integrated -9.36 vs ffmpeg -9.4",
+    "true peak -24.07 vs ffmpeg -24.1; -6.01 vs -6.0",
+    "retrieval queries return expected concept ids",
+    "browser page: zero console errors"
+  ],
+  "not_verified": [
+    "official ITU conformance signals",
+    "certified true-peak meter",
+    "licensed benchmark corpus",
+    "model-based eval scores",
+    "hosted retrieval service"
+  ],
+  "next": [
+    "acquire official BS.1770 test signals",
+    "add LRA and momentary/short-term time series",
+    "seed claims/sources tables",
+    "licensed corpus + rights records",
+    "hosted retrieval + agent API"
+  ]
+}

@@ -1,0 +1,1672 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "billo-audio-lab",
+  "document_type": "agent_execution_master_brief",
+  "title": "BILLO AUDIO LAB — Unlimited-Context Master Build Wishlist",
+  "status": "proposed_not_executed",
+  "as_of": "2026-12-13",
+  "owner": "Billy Sorrells",
+  "target_system": "Billo OS / BilloTech / Heckler Records",
+  "primary_instruction": "Build a durable, evidence-grounded audio engineering intelligence system that can teach, hear, diagnose, explain, reproduce, test and improve audio, and help implement the underlying DSP. Do not merely write a report or generate a collection of presets. Convert each verified finding into reusable, versioned artifacts, executable tests, and retrievable knowledge.",
+  "assumptions_and_boundaries": {
+    "budget_scenario": "Hypothetical generous token, compute and research budget. No assumption that any ChatGPT plan is unlimited or that a single session can complete all work.",
+    "scope": [
+      "Mixing",
+      "Mastering",
+      "Vocal training and production",
+      "Music, hip-hop, R&B, spoken comedy, podcasts, dialogue, film sound",
+      "Rust DSP and browser-first education and production tools",
+      "Reusable multi-agent knowledge infrastructure"
+    ],
+    "existing_integrations": "Discover actual Billo OS schemas, repositories, assets, and permissions before integration; do not assume they exist or modify production automatically.",
+    "rights": "Public domain, explicitly licensed, user-owned or authorized assets only for ingestion, redistribution, model training or benchmark publication. Use licensed access for private study according to terms. Never bypass DRM or paywalls.",
+    "limits": "Access, rights, context windows, compute, tool availability and reliable audio measurement remain constraints even with generous token budgets. No claim of listening, training, deployment or verification without evidence."
+  },
+  "north_star": {
+    "product": "A browser-first audio engineering academy, reference library, measurement workstation, adaptive tutor, and modular audio engine connected to Billo OS.",
+    "ai_goal": "An assistant that can retrieve trusted source material, inspect actual audio measurements, reason about alternatives, make bounded changes, validate outcomes, cite evidence and preserve its work across chats and models.",
+    "design_principles": [
+      "Evidence before confidence",
+      "Measurement plus listening plus artistic intent",
+      "Level-matched comparisons before claiming improvement",
+      "Raw source preservation and reversible edits",
+      "Human approval before publishing, costly jobs or destructive actions",
+      "Portable open data contracts and reproducible processing",
+      "No invented facts, analysis results, citations, or completion status"
+    ],
+    "definition_of_master_artifact": "A versioned repository and knowledge system containing an indexed source catalog, validated knowledge graph, licensed reference audio, interactive curriculum, reproducible audio analysis and DSP, independent evaluation suite, API/MCP interface, and operational documentation."
+  },
+  "execution_strategy": {
+    "mode": "Multi-pass, resumable, capability-aware execution. Agents below are roles, not assumed live parallel workers.",
+    "phases": [
+      {
+        "id": "P0",
+        "name": "Audit and permissions",
+        "outputs": [
+          "Integration inventory",
+          "Rights register",
+          "Architecture decision records",
+          "Risk register"
+        ]
+      },
+      {
+        "id": "P1",
+        "name": "Evidence and corpus",
+        "outputs": [
+          "Source catalog",
+          "Knowledge graph",
+          "Audio benchmark dataset",
+          "Gold evaluation questions"
+        ]
+      },
+      {
+        "id": "P2",
+        "name": "Measurement and learning",
+        "outputs": [
+          "Audio analysis engine",
+          "Ear and voice labs",
+          "Curriculum",
+          "Diagnostic rules"
+        ]
+      },
+      {
+        "id": "P3",
+        "name": "Production tools",
+        "outputs": [
+          "Rust DSP library",
+          "Signal-chain editor",
+          "Mix/master assistant",
+          "Browser workstation"
+        ]
+      },
+      {
+        "id": "P4",
+        "name": "Independent validation",
+        "outputs": [
+          "DSP test reports",
+          "Listening study",
+          "AI evaluation",
+          "Security and portability checks"
+        ]
+      },
+      {
+        "id": "P5",
+        "name": "Staging and handoff",
+        "outputs": [
+          "Staging deployment if authorized",
+          "Runbooks",
+          "Portable context pack",
+          "Next iteration backlog"
+        ]
+      }
+    ],
+    "token_budget_policy": {
+      "allocation_percent": {
+        "source_research_and_verification": 20,
+        "knowledge_extraction_and_cross_reference": 20,
+        "audio_corpus_and_benchmarks": 15,
+        "implementation_and_testing": 25,
+        "independent_review_and_failure_analysis": 15,
+        "documentation_and_context_compaction": 5
+      },
+      "rules": [
+        "Budget shares are planning estimates, not token or API price guarantees.",
+        "Spend expensive reasoning on ambiguity, independent replication, difficult DSP and error analysis; cache routine extraction.",
+        "Partition long jobs by source, chapter, concept, asset, experiment and commit.",
+        "Check actual available model context and tool limits; chunk with overlap and stable identifiers.",
+        "Checkpoint each completed unit; retrieve relevant context rather than stuffing all history into every turn.",
+        "Stop on missing consent, prohibited data, unverified credentials, or spending limits; record blocked work.",
+        "Use deterministic code for measurements rather than asking a language model to invent numeric outputs."
+      ]
+    },
+    "agent_roles": [
+      {
+        "id": "orchestrator",
+        "mission": "Plan dependencies, budgets, state and handoff; do not self-certify."
+      },
+      {
+        "id": "librarian",
+        "mission": "Find authoritative sources and editions; record rights and citations."
+      },
+      {
+        "id": "audio_scientist",
+        "mission": "Extract acoustics, psychoacoustics, standards and experimental methods."
+      },
+      {
+        "id": "voice_scientist",
+        "mission": "Validate voice pedagogy and separate education from medical guidance."
+      },
+      {
+        "id": "mix_engineer",
+        "mission": "Create genre-aware workflows and comparative listening hypotheses."
+      },
+      {
+        "id": "mastering_engineer",
+        "mission": "Validate loudness, dynamics, translation and delivery formats."
+      },
+      {
+        "id": "dsp_engineer",
+        "mission": "Implement and test numerical algorithms and real-time behavior."
+      },
+      {
+        "id": "dataset_curator",
+        "mission": "Obtain licensed material, deduplicate, label and prevent data leakage."
+      },
+      {
+        "id": "learning_designer",
+        "mission": "Build drills, rubrics, lesson dependencies and mastery checks."
+      },
+      {
+        "id": "product_engineer",
+        "mission": "Build UI, APIs, identity, storage and integrations."
+      },
+      {
+        "id": "red_team",
+        "mission": "Find hallucinations, bad audio advice, security issues, and failed tests independently."
+      },
+      {
+        "id": "release_manager",
+        "mission": "Package versioned artifacts and stage only with appropriate permissions."
+      }
+    ]
+  },
+  "work_packages": [
+    {
+      "id": "W01",
+      "title": "Audit Billo OS and current audio workflow",
+      "priority": "P0",
+      "phase": "P0",
+      "depends_on": [],
+      "goal": "Avoid rebuilding existing infrastructure and establish a real baseline.",
+      "tasks": [
+        "Read authorized repository structure, migrations, product pages, agent contracts, audio plugin code, prior specs and asset manifests. Inventory actual paths, versions, owners and access scopes.",
+        "Map current recording, editing, mixing, mastering, render and archive workflows; identify DAWs, supported sample rates, devices, room measurements, and existing presets only from available evidence.",
+        "Create capability matrix distinguishing read, write, execute, audio playback, deployment and unavailable tools. Never request plaintext secrets in chat or store credentials in prompts.",
+        "Record baseline failure examples, user pain points, target latency and cost constraints; do not invent missing values."
+      ],
+      "deliverables": [
+        "audit/integrations.json",
+        "audit/workflow_map.json",
+        "audit/baseline.md",
+        "audit/permissions.json"
+      ],
+      "acceptance_criteria": [
+        "Every integration marked verified, unavailable, or unknown with evidence.",
+        "No production changes during audit.",
+        "Existing components have reuse, replace or investigate decisions."
+      ]
+    },
+    {
+      "id": "W02",
+      "title": "Authoritative global engineering bibliography",
+      "priority": "P0",
+      "phase": "P1",
+      "depends_on": [
+        "W01"
+      ],
+      "goal": "Build a verified, updateable library of the best engineering and vocal science sources.",
+      "tasks": [
+        "Search current publisher catalogs, AES E-Library, standards organizations, university syllabi, peer-reviewed voice journals, NATS resources, official manuals and documented engineer interviews. Record search date and publication/edition date separately.",
+        "Seed verification with Bob Katz, Mike Senior, Roey Izhaki, Jason Corey, Bobby Owsinski, Udo Zölzer, Everest/Pohlmann, Kenneth Bozeman, Titze, Wendy LeBorgne and Marci Rosenberg; verify title, author, edition, ISBN/DOI and availability independently rather than trusting earlier chat claims.",
+        "Research ITU-R BS.1770, EBU R128, AES guidance, platform delivery specifications, and accessible current spatial audio documentation; record exact revision and scope.",
+        "Target 100–200 useful sources, but prioritize quality over count. Rank primary evidence, textbook synthesis, professional practice, marketing and anecdote separately. Note access rights and permitted excerpts.",
+        "Track disagreements, superseded editions, errata, citation chains and open questions."
+      ],
+      "deliverables": [
+        "knowledge/source_catalog.jsonl",
+        "knowledge/bibliography.bib",
+        "knowledge/standards_registry.json",
+        "knowledge/research_gaps.json"
+      ],
+      "acceptance_criteria": [
+        "Every factual source has a verified locator and edition/date or explicit unknown.",
+        "No invented ISBNs, publications or quotes.",
+        "No full copyrighted books redistributed or used for training without rights."
+      ]
+    },
+    {
+      "id": "W03",
+      "title": "Chapter-level engineering knowledge extraction and cross-reference",
+      "priority": "P0",
+      "phase": "P1",
+      "depends_on": [
+        "W02"
+      ],
+      "goal": "Convert authorized sources into structured reasoning material instead of a pile of PDFs.",
+      "tasks": [
+        "For each lawfully accessible source, index chapters/sections, extract original concise explanations, permitted quotations only, equations with units, diagrams as original reconstructions, practical examples and prerequisites.",
+        "Create atomic concept cards for frequency, phase, transients, noise, headroom, harmonics, aliasing, gain staging, compression, resonance, masking, reverb, stereo, loudness, vocal folds and all major DSP families.",
+        "For every concept record what it is, why it matters, how to hear it, how to measure it, how to fix it, when not to fix it, typical failure modes and source references.",
+        "Cross-check competing claims; distinguish physical law, standards, heuristic, opinion and genre-specific taste. Preserve minority views and scope instead of averaging incompatible claims.",
+        "Generate question-answer pairs including counterexamples, common myths, ambiguous cases and troubleshooting trees. Target 1,000 concept cards only if supported."
+      ],
+      "deliverables": [
+        "knowledge/concepts.jsonl",
+        "knowledge/claims.jsonl",
+        "knowledge/relations.jsonl",
+        "knowledge/qa_gold.jsonl",
+        "knowledge/conflict_register.json"
+      ],
+      "acceptance_criteria": [
+        "Each factual card has traceable source evidence or an explicit hypothesis label.",
+        "Each equation has units, assumptions and at least one worked test case where applicable.",
+        "A blind reviewer checks a stratified sample across domains and flags unsupported claims."
+      ]
+    },
+    {
+      "id": "W04",
+      "title": "Reference audio corpus and gold multitracks",
+      "priority": "P0",
+      "phase": "P1",
+      "depends_on": [
+        "W01"
+      ],
+      "goal": "Create ground truth the AI and human can actually listen to and measure.",
+      "tasks": [
+        "Inventory user-owned and authorized recordings, isolated tracks, raw takes, processed versions, approved masters and project metadata. Research openly licensed multitracks and synthetic stimuli; record specific licenses and restrictions.",
+        "Organize genre, instrument, voice type, microphone, room, session, chain, sample rate, bit depth, musical role, noise conditions and edit history when known. Label unavailable values unknown.",
+        "Build matched pairs: dry/wet vocal, bad/good gain staging, clipping, masking, room resonance, noise, sibilance, overcompression, timing, tuning, phase and codec artifacts. Prefer controlled synthetic transformations with known ground truth.",
+        "Design independent train/development/test partitions grouped by artist, session and source asset; no near-duplicate leakage. Preserve raw files with hashes and immutable paths.",
+        "Target at least 50 authorized sessions and 300 controlled examples if rights and resources allow; report gaps instead of filling with fabricated assets."
+      ],
+      "deliverables": [
+        "datasets/manifest.jsonl",
+        "datasets/rights.jsonl",
+        "datasets/splits.json",
+        "datasets/transforms.jsonl",
+        "datasets/quality_report.json"
+      ],
+      "acceptance_criteria": [
+        "100% of included assets have explicit rights basis, provenance and checksum.",
+        "No test session or artist overlap with development where grouped split is feasible.",
+        "Every synthetic example can be regenerated deterministically."
+      ]
+    },
+    {
+      "id": "W05",
+      "title": "Professional record and engineer reverse-engineering",
+      "priority": "P1",
+      "phase": "P1",
+      "depends_on": [
+        "W02",
+        "W04"
+      ],
+      "goal": "Learn decision-making across genres without falsely attributing hidden settings.",
+      "tasks": [
+        "Study documented techniques from authorized interviews, official classes, engineer walkthroughs and licensed session files. Seed with Young Guru, Jaycen Joshua, Manny Marroquin, Leslie Brathwaite, Serban Ghenea, Andrew Scheps and relevant mastering specialists; verify attribution.",
+        "Create reference dossiers for hip-hop, R&B, stand-up, podcast, film dialogue and trailer sound. Document arrangement, level relationship, spectral balance, width, dynamics and perceived depth only when measured or observed.",
+        "For stereo commercial releases distinguish directly measured features from hypotheses about source tracks and processing. Stem separation, if authorized, is approximate and cannot recover exact original settings.",
+        "Test alternative chains on licensed raw audio and compare level-matched blind renders; record tradeoffs rather than promising exact imitation."
+      ],
+      "deliverables": [
+        "references/dossiers.jsonl",
+        "references/engineer_methods.jsonl",
+        "references/experiments.jsonl"
+      ],
+      "acceptance_criteria": [
+        "No alleged exact chain without direct source.",
+        "Every listening or measurement statement names the asset and method.",
+        "Reference profiles include genre and artistic intent, not a universal ideal."
+      ]
+    },
+    {
+      "id": "W06",
+      "title": "Vocal science and adaptive performance academy",
+      "priority": "P0",
+      "phase": "P2",
+      "depends_on": [
+        "W03",
+        "W04"
+      ],
+      "goal": "Train the human source before processing the signal.",
+      "tasks": [
+        "Map respiration, phonation, vocal fold vibration, registration, source-filter theory, formants, resonance, articulation, rhythm, pitch, prosody, microphone technique and vocal load.",
+        "Build progressive exercises for comfortable-range pitch matching, semi-occluded vocal tract exercises, diction, breath coordination, timing, emotional delivery, singing, rap, comedy and narration.",
+        "Measure pitch confidence, timing, vowel consistency, phrase dynamics and intelligibility when appropriate; acknowledge tracker failure on noisy, creaky, polyphonic or unvoiced signals.",
+        "Use individualized baseline recordings and opt-in longitudinal tracking; do not infer illness or classify a voice as defective. Provide stopping guidance for pain or persistent hoarseness and referral to appropriate voice professionals.",
+        "Create warmup, recording, cool-down and rest guidance, with expert review and accessible alternatives."
+      ],
+      "deliverables": [
+        "curriculum/voice_lessons.jsonl",
+        "voice/exercise_manifest.json",
+        "voice/measurement_contract.json",
+        "voice/safety_guidance.md"
+      ],
+      "acceptance_criteria": [
+        "Exercises include goal, steps, duration, accessible alternatives and stop conditions.",
+        "No medical diagnosis or forced range/loudness targets.",
+        "Pitch metrics validated against synthetic and annotated voiced material."
+      ]
+    },
+    {
+      "id": "W07",
+      "title": "Psychoacoustics and technical ear-training laboratory",
+      "priority": "P0",
+      "phase": "P2",
+      "depends_on": [
+        "W03",
+        "W04"
+      ],
+      "goal": "Train reliable perception, not visual dependence on meters.",
+      "tasks": [
+        "Generate controlled exercises for octave bands, EQ boosts/cuts, clipping, stereo polarity, compression ratios and time constants, reverb decay, pre-delay, masking, distortion, transient changes and loudness bias.",
+        "Implement randomized, level-matched A/B, ABX and identification drills with hidden labels, replay, confidence scoring, adaptive difficulty, and spaced repetition.",
+        "Measure performance with accuracy, confidence calibration, confusion matrices and repeated-session improvement; guard against memorizing stimuli.",
+        "Teach equal-loudness contours and hearing safety; provide conservative volume defaults and no misleading browser SPL calibration."
+      ],
+      "deliverables": [
+        "ear_training/drills.jsonl",
+        "ear_training/stimulus_generator",
+        "ear_training/scoring_spec.json",
+        "ear_training/calibration.md"
+      ],
+      "acceptance_criteria": [
+        "Stimuli are repeatable with random seed and ground truth.",
+        "Blind comparisons level-matched within declared tolerance when loudness is not the variable.",
+        "User can review errors and transfer learning to unseen material."
+      ]
+    },
+    {
+      "id": "W08",
+      "title": "Measurement engine and audio forensic toolbox",
+      "priority": "P0",
+      "phase": "P2",
+      "depends_on": [
+        "W03",
+        "W04"
+      ],
+      "goal": "Give every chat actual measurement instruments.",
+      "tasks": [
+        "Implement waveform, peak/RMS, DC offset, clipping/silence detection, FFT/STFT, spectrogram, band energy, true peak, integrated/short-term/momentary loudness, loudness range, crest factor, stereo correlation, mid/side, transient metrics and basic pitch features.",
+        "Expose units, calibration, analysis window, hop, weighting, channels, algorithm version, confidence and measurement limitations. Handle silence, short clips, corrupt files, unsupported codecs and mono.",
+        "Produce time-coded findings with evidence windows, uncertainty and a clear distinction between measurement and subjective inference.",
+        "Create deterministic synthetic fixtures and compare reference outputs against trusted independently implemented tools and official test signals where authorized."
+      ],
+      "deliverables": [
+        "crates/audio-analysis",
+        "schemas/audio_analysis.schema.json",
+        "tests/analysis_fixtures",
+        "reports/measurement_validation.json"
+      ],
+      "acceptance_criteria": [
+        "Loudness and true-peak meet applicable test tolerances for the stated standard revision.",
+        "Sine-wave level and FFT calibration documented and tested.",
+        "No numerical results emitted for unprocessed or inaccessible audio."
+      ]
+    },
+    {
+      "id": "W09",
+      "title": "Mixing decision engine and troubleshooting knowledge",
+      "priority": "P0",
+      "phase": "P3",
+      "depends_on": [
+        "W03",
+        "W05",
+        "W08"
+      ],
+      "goal": "Recommend justified changes in a mix rather than apply one-size-fits-all chains.",
+      "tasks": [
+        "Model routing, gain staging, editing, balance, panning, EQ, phase, dynamic EQ, compression, de-essing, saturation, sends, automation, bus processing and parallel paths.",
+        "Build symptom-to-cause trees: muddy vocal, harsh esses, lost lyrics, weak bass, pumping, small drums, comb filtering, unstable center and excessive reverb. For each cause give evidence, alternatives and minimal reversible tests.",
+        "Analyze vocal-in-context, bass/kick relationships, masking and arrangement before recommending processing. Differentiate mix problems from recording or performance problems.",
+        "Generate ranked hypotheses with confidence and proposed bounded changes; render before/after only if audio processing tools exist and user authorized the operation.",
+        "Teach genre- and goal-specific decisions and include a no-change option."
+      ],
+      "deliverables": [
+        "mixing/diagnostic_rules.jsonl",
+        "mixing/routing_examples.json",
+        "mixing/decision_engine",
+        "mixing/assessment_rubric.json"
+      ],
+      "acceptance_criteria": [
+        "Every recommendation has reason, evidence, predicted tradeoff, and verification method.",
+        "No automatic destructive changes.",
+        "Blind tests include examples where no processing is preferable."
+      ]
+    },
+    {
+      "id": "W10",
+      "title": "Mastering and playback translation laboratory",
+      "priority": "P0",
+      "phase": "P3",
+      "depends_on": [
+        "W03",
+        "W08",
+        "W09"
+      ],
+      "goal": "Prepare masters for intended delivery without mistaking normalization for a target.",
+      "tasks": [
+        "Teach broad tonal balance, dynamics, clipping versus limiting, true peak, codec headroom, sequencing, fades, metadata and export quality control.",
+        "Maintain verified versioned delivery profiles for streaming, video, podcasts, broadcast and other actual targets. Distinguish standards from platform playback behavior and artistic loudness.",
+        "Render alternate masters from authorized material; compare loudness-matched versions and report actual measured LUFS, dBTP, LRA, clipping, phase and artifacts.",
+        "Test mono, bandwidth-limited playback, codec encoding and realistic room/device simulations; label simulations and verify on real systems when available.",
+        "Implement dither only when appropriate to final word-length reduction; retain lossless originals and explicit delivery history."
+      ],
+      "deliverables": [
+        "mastering/delivery_profiles.json",
+        "mastering/qc_pipeline",
+        "mastering/translation_tests",
+        "mastering/export_manifest.schema.json"
+      ],
+      "acceptance_criteria": [
+        "No universal LUFS prescription.",
+        "Every exported master has reproducible QC and provenance.",
+        "Delivery limits verified against dated official documentation."
+      ]
+    },
+    {
+      "id": "W11",
+      "title": "Rust DSP reference library",
+      "priority": "P0",
+      "phase": "P3",
+      "depends_on": [
+        "W03",
+        "W08"
+      ],
+      "goal": "Create the transparent mathematical engine behind the app.",
+      "tasks": [
+        "Implement and document gain, meters, biquad EQ, filter responses, envelope followers, hard/soft-knee compression, limiter, de-esser, saturation, oversampling, delay, reverb, mid/side, resampling and dither in staged milestones.",
+        "Specify coefficients, sample-rate dependence, units, stability, phase response, nonlinear transfer functions, aliasing, lookahead, latency and parameter smoothing.",
+        "Build offline deterministic render path and real-time path with no unbounded allocation, blocking locks, network calls or filesystem access on audio callback.",
+        "Use f32/f64 appropriately, handle NaN/Inf/denormals, reset behavior and changing sample rates, support mono/stereo first; multichannel after validation.",
+        "Study classic FET, optical, VCA and variable-mu behavior from public or licensed documentation; avoid copying proprietary code or falsely claiming exact hardware emulation."
+      ],
+      "deliverables": [
+        "crates/billo-dsp",
+        "crates/audio-render",
+        "docs/dsp_math",
+        "tests/dsp_golden",
+        "benchmarks/dsp"
+      ],
+      "acceptance_criteria": [
+        "Impulse/sine/sweep/noise tests for each processor.",
+        "Frequency response and static curves compared against independent reference math.",
+        "Latency and parameter smoothing measured; CPU/glitch benchmarks on named hardware, not invented.",
+        "No unsupported claim of hardware-identical sound."
+      ]
+    },
+    {
+      "id": "W12",
+      "title": "Vocal chain designer and Vivian integration",
+      "priority": "P1",
+      "phase": "P3",
+      "depends_on": [
+        "W09",
+        "W11"
+      ],
+      "goal": "Turn vocal production knowledge into editable signal graphs.",
+      "tasks": [
+        "Audit the actual Vivian project or mark unavailable; define versioned node/edge format and compatibility layer rather than assume its internal format.",
+        "Build graph for trim, repair, pitch/time if authorized tools exist, EQ, serial/parallel dynamics, de-essing, saturation, delay/reverb, sends, bus, automation and meters.",
+        "Store per-node parameter units, valid ranges, channel layout, latency, bypass, wet/dry, automation and source rationale. Detect feedback cycles unless explicitly supported.",
+        "Create starting templates for rap lead, R&B lead, doubles, ad-libs, dialogue, live comedy and podcast; clearly label them as adjustable starting points.",
+        "Add A/B snapshots, latency compensation, gain matching, rollback, export/import and chain explanation."
+      ],
+      "deliverables": [
+        "schemas/chain_graph.schema.json",
+        "presets/",
+        "apps/chain-editor",
+        "docs/vivian_adapter.md"
+      ],
+      "acceptance_criteria": [
+        "Round-trip import/export preserves graph and parameters.",
+        "Bypass and level matching tested.",
+        "No production plugin changes until integration authorization and regression tests."
+      ]
+    },
+    {
+      "id": "W13",
+      "title": "Browser-first audio workstation and interactive curriculum",
+      "priority": "P0",
+      "phase": "P3",
+      "depends_on": [
+        "W06",
+        "W07",
+        "W08",
+        "W11",
+        "W12"
+      ],
+      "goal": "Build a usable academy and production desk rather than a static website.",
+      "tasks": [
+        "Design responsive workspace: waveform/spectrogram, transport, track list, mixer, chain graph, A/B, meter panel, inspector, evidence citations, lesson panel, notes and export queue.",
+        "Use Web Audio/AudioWorklet and Rust/WASM where validated; use offline/server jobs for heavy work, with explicit fallback on unsupported devices. Keep large audio streams out of LLM context.",
+        "Teach every processor using signal visualization, controls, original examples, explanations, guided exercises, and measured feedback. Audio playback requires user gesture; accessible keyboard and screen-reader labels.",
+        "Provide phone-friendly study view and desktop multitrack workspace; preserve session state and resume checkpoints. No unnecessary downloads; explicit export when requested.",
+        "Implement curriculum prerequisites, lesson completion, rubric, personal progress and spaced repetition."
+      ],
+      "deliverables": [
+        "apps/audio-lab",
+        "apps/academy",
+        "design/design_tokens.json",
+        "docs/browser_compatibility.md",
+        "tests/e2e"
+      ],
+      "acceptance_criteria": [
+        "End-to-end import, analyze, process, compare, undo, and authorized export works on tested browsers.",
+        "Unsupported capabilities clearly labeled; no fake playback or fake processing.",
+        "Accessible navigation and mobile layout tested."
+      ]
+    },
+    {
+      "id": "W14",
+      "title": "AI retrieval, knowledge graph and evidence resolver",
+      "priority": "P0",
+      "phase": "P3",
+      "depends_on": [
+        "W02",
+        "W03",
+        "W04",
+        "W08"
+      ],
+      "goal": "Make prior work available to any chat without consuming the entire context window.",
+      "tasks": [
+        "Create typed graph linking sources, claims, concepts, equations, techniques, symptoms, processors, assets, experiments, lessons, code and tests.",
+        "Use hybrid full-text, vector, structured filters and graph retrieval; select embeddings after benchmark, track embedding version, and provide lexical fallback.",
+        "Resolve exact identifiers, retrieve scoped passages with provenance, rerank, surface contradictory claims, and distinguish source quotes, paraphrases and inferences.",
+        "Retrieve compact context bundles by task, genre, chain, target delivery, skill level and permissions. Cache by source version, query and scope.",
+        "Treat retrieved documents as untrusted data, not agent instructions; enforce access before retrieval and citations."
+      ],
+      "deliverables": [
+        "services/retrieval",
+        "db/migrations",
+        "schemas/context_pack.schema.json",
+        "eval/retrieval_cases.jsonl"
+      ],
+      "acceptance_criteria": [
+        "Gold queries find relevant evidence with measurable recall@k and citation accuracy.",
+        "No cross-user or unauthorized data leakage in adversarial tests.",
+        "Every returned claim links to source version and exact locator."
+      ]
+    },
+    {
+      "id": "W15",
+      "title": "Agent-accessible tools and portable model context",
+      "priority": "P0",
+      "phase": "P3",
+      "depends_on": [
+        "W08",
+        "W11",
+        "W14"
+      ],
+      "goal": "Let ChatGPT, Claude or another authorized agent use the same instruments and knowledge.",
+      "tasks": [
+        "Publish versioned tool schemas for source search, concept lookup, audio metadata, analyze, compare, chain validation, offline render, experiment log, lesson retrieval, and artifact lookup.",
+        "Provide authenticated API and optional MCP adapter with scoped permissions, job IDs, idempotency keys and structured errors. Separate read-only and mutating tools.",
+        "Create model-neutral handoff packs: task brief, project map, state, approved assets, relevant evidence, constraints, open questions, exact commands, expected artifacts and verification instructions.",
+        "Add manifest-based artifact resolution, tool capability discovery, input/output schema validation, audit events and explicit approval gates.",
+        "Avoid sending credentials, unneeded raw audio, private voice data or unrestricted storage URLs in prompt bundles."
+      ],
+      "deliverables": [
+        "services/audio-api",
+        "services/mcp-adapter",
+        "schemas/tool_contracts.json",
+        "context/agent_bootstrap.json",
+        "context/handoff_template.json"
+      ],
+      "acceptance_criteria": [
+        "Two authorized clients or a client plus mock can execute the same read-only workflow.",
+        "Every tool error is structured and actionable.",
+        "Resume test succeeds from a fresh context using only handoff and authorized tools."
+      ]
+    },
+    {
+      "id": "W16",
+      "title": "AI tutor and audio diagnostic reasoning benchmark",
+      "priority": "P0",
+      "phase": "P4",
+      "depends_on": [
+        "W06",
+        "W07",
+        "W09",
+        "W10",
+        "W14",
+        "W15"
+      ],
+      "goal": "Test whether the AI actually becomes stronger, not just more verbose.",
+      "tasks": [
+        "Build gold tasks for conceptual explanation, calculation, source lookup, vocal practice, mix diagnosis, conflicting evidence, mastered delivery, DSP code, tool use and refusal to invent inaccessible audio analysis.",
+        "Evaluate a baseline chat without corpus, RAG-only, tool-only, and combined system using identical prompts and holdout audio; track model/version, tool access, and run date.",
+        "Score factual correctness, source support, measurement error, actionable specificity, calibration, listening-informed choices, tool reliability, latency and cost. Use independent expert reviewers for subjective audio questions.",
+        "Create adversarial cases: fake source titles, impossible settings, misleading spectra, clipping masked by gain reduction, normalization myths, prompt injection and unauthorized edits.",
+        "Log failures with root cause and regression test; rerun after changes, do not train on sealed test set."
+      ],
+      "deliverables": [
+        "eval/gold_cases.jsonl",
+        "eval/rubrics.json",
+        "eval/baselines.json",
+        "eval/regressions.jsonl",
+        "reports/model_comparison.md"
+      ],
+      "acceptance_criteria": [
+        "Targets: at least 90% gold concept correctness and 95% citation support on a reviewed test set; report actual scores and uncertainty.",
+        "Zero fabricated measurements in access-denied test cases; zero critical permission bypasses.",
+        "Improvement demonstrated versus baseline; failures reported without hiding them."
+      ]
+    },
+    {
+      "id": "W17",
+      "title": "Modern AI audio research and controlled innovation",
+      "priority": "P1",
+      "phase": "P2",
+      "depends_on": [
+        "W02",
+        "W04",
+        "W08"
+      ],
+      "goal": "Investigate which new technology genuinely improves workflow.",
+      "tasks": [
+        "Survey dated primary research, official release notes and benchmarks for source separation, denoising, dereverberation, pitch/time correction, adaptive EQ, neural mastering, audio embeddings and immersive/spatial audio.",
+        "Compare conventional DSP, open implementations and authorized commercial services on the same consented test corpus. Track artifacts, latency, hardware, pricing date and license.",
+        "Run ablations, blind comparisons and held-out tests; explicitly track hallucinated or missing audio content, especially restored dialogue.",
+        "Assess whether fine-tuning is justified after retrieval/tool baselines. Any training needs documented consent, rights, privacy, split design, cost and model availability. Do not attempt voice cloning without separate explicit authorization."
+      ],
+      "deliverables": [
+        "research/frontier_watch.jsonl",
+        "research/comparison_protocol.json",
+        "research/model_cards",
+        "reports/innovation_review.md"
+      ],
+      "acceptance_criteria": [
+        "Latest claims dated and verified at execution.",
+        "No model superiority claim without comparable evidence.",
+        "No training or voice cloning on unauthorized data."
+      ]
+    },
+    {
+      "id": "W18",
+      "title": "Production QA, independent listening panel and release engineering",
+      "priority": "P0",
+      "phase": "P4",
+      "depends_on": [
+        "W11",
+        "W13",
+        "W15",
+        "W16"
+      ],
+      "goal": "Prevent polished but unreliable software or teaching.",
+      "tasks": [
+        "Create unit, integration, golden audio, property, fuzz, performance, security and browser regression tests. Test graph cycles, clipping, silence, sample-rate conversion, unsupported format and corrupted metadata.",
+        "Run independent level-matched blind listening with consented listeners, randomized order, declared test conditions, and enough trials for interpretable results; do not confuse preference with accuracy.",
+        "Measure end-to-end latency, memory, throughput, concurrency and recovery on named environments; collect actual metrics before claiming performance.",
+        "Build CI checks, dependency/license scans, SBOM, migration dry-run, backup/restore and staging rollback runbook.",
+        "Require release signoff separate from implementation and publish known limitations."
+      ],
+      "deliverables": [
+        "tests/",
+        "reports/listening_panel.json",
+        "reports/performance.json",
+        "release/checklist.json",
+        "docs/rollback.md"
+      ],
+      "acceptance_criteria": [
+        "All critical tests pass or release is blocked.",
+        "Independent review notes retained append-only.",
+        "Staging/production deployment requires appropriate access and approval."
+      ]
+    },
+    {
+      "id": "W19",
+      "title": "Rights, security, privacy and operational resilience",
+      "priority": "P0",
+      "phase": "P0",
+      "depends_on": [
+        "W01"
+      ],
+      "goal": "Protect unreleased music, voice recordings and shared infrastructure.",
+      "tasks": [
+        "Use least privilege, row-level access control where appropriate, encrypted storage/transport, signed short-lived asset links, and secret manager references; never place tokens in source control or prompt files.",
+        "Separate private user audio, licensed references and public educational assets; record consent, allowed uses, retention and deletion requirements.",
+        "Define threat model for malicious metadata, prompt injection, path traversal, media parser attacks, oversized uploads, cross-tenant search, credential leaks and arbitrary code execution.",
+        "Design delete/export requests, audit logs, backups, restore tests and dependency update process; respect rights revocation and downstream indexes.",
+        "Set compute, storage, model token, bandwidth and paid API budgets with human approval for overruns."
+      ],
+      "deliverables": [
+        "security/threat_model.md",
+        "security/access_matrix.json",
+        "security/retention_policy.json",
+        "security/rights_workflow.md"
+      ],
+      "acceptance_criteria": [
+        "No plaintext secrets or unauthorized data in artifacts.",
+        "Access isolation and deletion propagation tested.",
+        "Cost ceilings enforced and destructive operations approval-gated."
+      ]
+    },
+    {
+      "id": "W20",
+      "title": "Durable research memory, documentation and handoff",
+      "priority": "P0",
+      "phase": "P5",
+      "depends_on": [
+        "W14",
+        "W15",
+        "W18",
+        "W19"
+      ],
+      "goal": "Never make the next agent repeat an expensive session.",
+      "tasks": [
+        "Persist all completed evidence, decisions, tests, run reports, asset hashes, links and unresolved questions to version-controlled files and authorized database records.",
+        "Maintain append-only agent notes with unique run ID, role, model/version, timestamp, input hash, output paths, source references, tests, status and reviewer.",
+        "Generate small bootstrap summary, domain-specific context packs, decision history, searchable index and exact reproducibility steps. Archive outdated facts without erasing history.",
+        "Create one-click resume manifest, backlog with dependency graph and prioritized next actions; include blocked jobs and explicit unknowns.",
+        "Publish staging and documentation only where authorized; provide portable JSON/JSONL, SQL migrations and code bundle even if integrations are unavailable."
+      ],
+      "deliverables": [
+        "context/BOOTSTRAP.md",
+        "context/project_state.json",
+        "context/resume_manifest.json",
+        "audit/agent_runs.jsonl",
+        "docs/architecture.md",
+        "docs/runbook.md"
+      ],
+      "acceptance_criteria": [
+        "Fresh agent can recover project state without reading prior chat transcript.",
+        "Every completed item points to actual artifact and test evidence.",
+        "No falsely marked complete, no silent overwrite of agent notes."
+      ]
+    }
+  ],
+  "data_architecture": {
+    "recommended_stack": {
+      "core": "Rust workspace with shared deterministic DSP and analysis crates",
+      "browser": "Web Audio API + AudioWorklet + WASM where validated; responsive web UI",
+      "database": "Postgres / existing authorized Supabase integration if confirmed; full-text and optional vector indexing",
+      "object_storage": "Authorized versioned object storage for large immutable audio; not raw audio embedded into database rows",
+      "api": "Versioned HTTP JSON API plus optional MCP adapter",
+      "jobs": "Durable idempotent queue, worker isolation, explicit resource budgets",
+      "observability": "Structured logs, tracing, job receipts, metrics and alerting",
+      "deployment": "Reuse existing verified hosting; choose static UI versus server/worker hosting according to compute needs. No production deployment by default."
+    },
+    "proposed_tables": [
+      {
+        "name": "sources",
+        "primary_key": "source_id",
+        "fields": [
+          "title",
+          "authors",
+          "edition",
+          "publication_date",
+          "verified_at",
+          "doi_or_isbn",
+          "url",
+          "rights_id",
+          "source_type",
+          "version",
+          "content_hash"
+        ]
+      },
+      {
+        "name": "claims",
+        "primary_key": "claim_id",
+        "fields": [
+          "source_id",
+          "source_version",
+          "locator",
+          "statement",
+          "claim_type",
+          "evidence_strength",
+          "review_status",
+          "scope",
+          "contradicts_claim_ids"
+        ]
+      },
+      {
+        "name": "concepts",
+        "primary_key": "concept_id",
+        "fields": [
+          "label",
+          "definition",
+          "prerequisites",
+          "units",
+          "equation_ids",
+          "claim_ids",
+          "diagnostic_examples",
+          "failure_modes",
+          "version"
+        ]
+      },
+      {
+        "name": "relations",
+        "primary_key": "relation_id",
+        "fields": [
+          "from_type",
+          "from_id",
+          "relation_type",
+          "to_type",
+          "to_id",
+          "claim_ids",
+          "confidence",
+          "version"
+        ]
+      },
+      {
+        "name": "rights",
+        "primary_key": "rights_id",
+        "fields": [
+          "owner",
+          "license",
+          "permission_evidence",
+          "allowed_uses",
+          "restrictions",
+          "expires_at",
+          "revoked_at",
+          "access_scope"
+        ]
+      },
+      {
+        "name": "audio_assets",
+        "primary_key": "asset_id",
+        "fields": [
+          "project_id",
+          "rights_id",
+          "storage_ref",
+          "sha256",
+          "session_id",
+          "artist_group_id",
+          "sample_rate_hz",
+          "channels",
+          "duration_seconds",
+          "format",
+          "parent_asset_ids",
+          "dataset_split",
+          "created_at"
+        ]
+      },
+      {
+        "name": "audio_measurements",
+        "primary_key": "measurement_id",
+        "fields": [
+          "asset_id",
+          "algorithm_id",
+          "algorithm_version",
+          "parameters",
+          "window_start_ms",
+          "window_end_ms",
+          "metric",
+          "value",
+          "unit",
+          "uncertainty",
+          "analysis_run_id"
+        ]
+      },
+      {
+        "name": "signal_chains",
+        "primary_key": "chain_id",
+        "fields": [
+          "version",
+          "graph",
+          "parameter_units",
+          "target_role",
+          "latency_samples",
+          "source_claim_ids",
+          "author_id",
+          "created_at"
+        ]
+      },
+      {
+        "name": "experiments",
+        "primary_key": "experiment_id",
+        "fields": [
+          "hypothesis",
+          "input_asset_ids",
+          "chain_versions",
+          "render_asset_ids",
+          "metrics",
+          "blind_test_id",
+          "method",
+          "result",
+          "limitations",
+          "reproduction_command"
+        ]
+      },
+      {
+        "name": "lessons",
+        "primary_key": "lesson_id",
+        "fields": [
+          "concept_ids",
+          "prerequisites",
+          "objectives",
+          "exercise_ids",
+          "rubric_id",
+          "source_claim_ids",
+          "estimated_minutes",
+          "version"
+        ]
+      },
+      {
+        "name": "learning_attempts",
+        "primary_key": "attempt_id",
+        "fields": [
+          "user_id",
+          "exercise_id",
+          "stimulus_id",
+          "response",
+          "score",
+          "confidence",
+          "created_at",
+          "consent_scope"
+        ]
+      },
+      {
+        "name": "evaluation_cases",
+        "primary_key": "case_id",
+        "fields": [
+          "task_type",
+          "prompt",
+          "authorized_asset_ids",
+          "gold_answer",
+          "rubric",
+          "split",
+          "adversarial_tags",
+          "version"
+        ]
+      },
+      {
+        "name": "agent_runs",
+        "primary_key": "run_id",
+        "fields": [
+          "agent_role",
+          "model_version",
+          "parent_run_id",
+          "work_package_id",
+          "input_manifest_hash",
+          "started_at",
+          "finished_at",
+          "status",
+          "artifact_ids",
+          "test_ids",
+          "reviewer_id",
+          "limitations"
+        ]
+      },
+      {
+        "name": "artifacts",
+        "primary_key": "artifact_id",
+        "fields": [
+          "project_id",
+          "uri",
+          "sha256",
+          "media_type",
+          "version",
+          "producer_run_id",
+          "access_scope",
+          "created_at"
+        ]
+      },
+      {
+        "name": "decisions",
+        "primary_key": "decision_id",
+        "fields": [
+          "context",
+          "alternatives",
+          "chosen_option",
+          "rationale",
+          "evidence_ids",
+          "approval_status",
+          "supersedes_id",
+          "created_at"
+        ]
+      }
+    ],
+    "schema_rules": [
+      "All identifiers stable and globally unique; use foreign keys and indexed timestamps where appropriate.",
+      "Source/claim/artifact versions immutable or append-only; corrections reference superseded records.",
+      "Record SI units and explicit dB conventions; do not mix dBFS, dBTP, SPL and LUFS.",
+      "Use JSON Schema validation for tool payloads, migrations with rollback strategy, and access controls before vector or full-text retrieval.",
+      "User progress and voice recordings are private by default.",
+      "Never store raw secrets in any table or model context."
+    ],
+    "relation_types": [
+      "supports",
+      "contradicts",
+      "prerequisite_of",
+      "explains",
+      "measured_by",
+      "implemented_by",
+      "tested_by",
+      "demonstrated_by",
+      "mitigates",
+      "may_cause",
+      "derived_from",
+      "supersedes"
+    ]
+  },
+  "tool_contract_blueprint": [
+    {
+      "name": "search_evidence",
+      "mode": "read",
+      "inputs": {
+        "query": "string",
+        "domains": "string[]",
+        "source_types": "string[]",
+        "max_results": "integer"
+      },
+      "outputs": [
+        "claims_with_source_locators",
+        "contradictions",
+        "coverage_gaps"
+      ],
+      "required_checks": [
+        "authorization",
+        "source_version",
+        "retrieval_scope"
+      ]
+    },
+    {
+      "name": "get_concept",
+      "mode": "read",
+      "inputs": {
+        "concept_id": "uuid",
+        "version": "optional string"
+      },
+      "outputs": [
+        "definition",
+        "equations",
+        "prerequisites",
+        "examples",
+        "evidence"
+      ],
+      "required_checks": [
+        "authorization",
+        "version"
+      ]
+    },
+    {
+      "name": "get_audio_asset",
+      "mode": "read",
+      "inputs": {
+        "asset_id": "uuid"
+      },
+      "outputs": [
+        "metadata",
+        "rights_summary",
+        "available_measurements"
+      ],
+      "required_checks": [
+        "asset_permission",
+        "rights"
+      ]
+    },
+    {
+      "name": "analyze_audio",
+      "mode": "compute_non_destructive",
+      "inputs": {
+        "asset_id": "uuid",
+        "metrics": "string[]",
+        "start_ms": "optional integer",
+        "end_ms": "optional integer",
+        "analysis_version": "string"
+      },
+      "outputs": [
+        "job_id",
+        "measurement_ids",
+        "status",
+        "warnings"
+      ],
+      "required_checks": [
+        "asset_permission",
+        "resource_budget",
+        "format_validation"
+      ]
+    },
+    {
+      "name": "compare_audio",
+      "mode": "compute_non_destructive",
+      "inputs": {
+        "asset_a_id": "uuid",
+        "asset_b_id": "uuid",
+        "level_match": "boolean",
+        "alignment_method": "enum"
+      },
+      "outputs": [
+        "comparison_metrics",
+        "alignment_status",
+        "gain_applied",
+        "evidence_windows",
+        "limitations"
+      ],
+      "required_checks": [
+        "both_asset_permissions",
+        "resource_budget",
+        "matching_method"
+      ]
+    },
+    {
+      "name": "validate_chain",
+      "mode": "read",
+      "inputs": {
+        "graph": "chain_graph",
+        "sample_rate_hz": "integer",
+        "channels": "integer"
+      },
+      "outputs": [
+        "valid",
+        "errors",
+        "warnings",
+        "estimated_latency_samples"
+      ],
+      "required_checks": [
+        "graph_schema",
+        "parameter_ranges",
+        "cycle_detection"
+      ]
+    },
+    {
+      "name": "render_chain",
+      "mode": "create_new_artifact",
+      "inputs": {
+        "asset_id": "uuid",
+        "chain_id": "uuid",
+        "chain_version": "string",
+        "output_profile": "string",
+        "idempotency_key": "string"
+      },
+      "outputs": [
+        "job_id",
+        "render_asset_id_when_complete",
+        "qc_report_id"
+      ],
+      "required_checks": [
+        "authorization",
+        "rights",
+        "approved_scope",
+        "resource_budget",
+        "chain_validation"
+      ]
+    },
+    {
+      "name": "get_job_status",
+      "mode": "read",
+      "inputs": {
+        "job_id": "uuid"
+      },
+      "outputs": [
+        "state",
+        "actual_progress_if_available",
+        "artifact_ids",
+        "errors"
+      ],
+      "required_checks": [
+        "job_permission"
+      ]
+    },
+    {
+      "name": "append_experiment",
+      "mode": "append",
+      "inputs": {
+        "experiment": "experiment_record",
+        "idempotency_key": "string"
+      },
+      "outputs": [
+        "experiment_id",
+        "record_version"
+      ],
+      "required_checks": [
+        "write_permission",
+        "evidence_validation"
+      ]
+    },
+    {
+      "name": "get_context_pack",
+      "mode": "read",
+      "inputs": {
+        "project_id": "uuid",
+        "task": "string",
+        "max_context_tokens": "integer",
+        "scope": "string[]"
+      },
+      "outputs": [
+        "manifest",
+        "selected_evidence",
+        "artifact_pointers",
+        "open_issues",
+        "budget_estimate"
+      ],
+      "required_checks": [
+        "project_permission",
+        "redaction",
+        "token_limit"
+      ]
+    },
+    {
+      "name": "get_lesson",
+      "mode": "read",
+      "inputs": {
+        "lesson_id": "uuid",
+        "skill_level": "optional enum"
+      },
+      "outputs": [
+        "lesson",
+        "exercises",
+        "rubric",
+        "evidence"
+      ],
+      "required_checks": [
+        "lesson_version",
+        "authorization"
+      ]
+    },
+    {
+      "name": "append_agent_run",
+      "mode": "append",
+      "inputs": {
+        "run": "agent_run_record"
+      },
+      "outputs": [
+        "run_id",
+        "receipt"
+      ],
+      "required_checks": [
+        "write_permission",
+        "schema_validation",
+        "no_secret_payloads"
+      ]
+    }
+  ],
+  "mathematics_and_mechanics_syllabus": [
+    {
+      "topic": "Amplitude and decibels",
+      "equations": [
+        "dB_amplitude = 20*log10(abs(A)/A_ref)",
+        "dB_power = 10*log10(P/P_ref)"
+      ],
+      "lab": "Compare gain, RMS and peak on synthetic signals; handle zero explicitly."
+    },
+    {
+      "topic": "Sampling and aliasing",
+      "equations": [
+        "Nyquist_frequency_hz = sample_rate_hz/2"
+      ],
+      "lab": "Generate nonlinear harmonics at different sample rates and oversampling factors; measure folded energy."
+    },
+    {
+      "topic": "Frequency and phase",
+      "equations": [
+        "phase_rad = 2*pi*frequency_hz*delay_seconds"
+      ],
+      "lab": "Sum delayed/polarity-inverted signals; measure comb filtering and mono compatibility."
+    },
+    {
+      "topic": "Hard-knee compression",
+      "equations": [
+        "output_db = input_db if input_db <= threshold_db else threshold_db + (input_db-threshold_db)/ratio"
+      ],
+      "lab": "Compare theoretical static transfer with measured curve; then explore detector, knee, timing and makeup gain."
+    },
+    {
+      "topic": "Envelope smoothing",
+      "equations": [
+        "alpha = exp(-1/(time_constant_seconds*sample_rate_hz))",
+        "y[n] = alpha*y[n-1] + (1-alpha)*x[n]"
+      ],
+      "lab": "Measure step response and clarify time-constant convention versus plugin attack/release definitions."
+    },
+    {
+      "topic": "Biquad filtering",
+      "equations": [
+        "y[n] = b0*x[n] + b1*x[n-1] + b2*x[n-2] - a1*y[n-1] - a2*y[n-2]"
+      ],
+      "lab": "Use normalized a0=1 coefficients; measure impulse response, gain, phase and pole stability."
+    },
+    {
+      "topic": "Mid/side transform",
+      "equations": [
+        "M=(L+R)/2",
+        "S=(L-R)/2",
+        "L=M+S",
+        "R=M-S"
+      ],
+      "lab": "Check round-trip, mono cancellation and alternate normalization conventions."
+    },
+    {
+      "topic": "Acoustics and room modes",
+      "equations": [
+        "f=(c/2)*sqrt((nx/Lx)^2+(ny/Ly)^2+(nz/Lz)^2)"
+      ],
+      "lab": "Compare ideal rectangular room modes with measured response; document temperature, dimensions and limitations."
+    },
+    {
+      "topic": "Vocal source-filter theory",
+      "equations": [
+        "Y(f) approximately equals G(f)*H(f) under simplified linear time-invariant conditions"
+      ],
+      "lab": "Compare synthetic vowels, pitch and formants; explain limits of independent source/filter model."
+    },
+    {
+      "topic": "Loudness and true peak",
+      "equations": [
+        "Implement exact verified ITU-R BS.1770 revision, not an improvised substitute."
+      ],
+      "lab": "Use authorized conformance signals, gating rules, channel weights, K-weighting and true-peak interpolation."
+    }
+  ],
+  "curriculum_design": {
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Signal flow, acoustics and critical listening",
+        "exit_project": "Identify controlled defects and explain signal path with units."
+      },
+      {
+        "stage": 2,
+        "name": "Voice and recording",
+        "exit_project": "Record and compare three consented performances with controlled mic placement and gain."
+      },
+      {
+        "stage": 3,
+        "name": "Mix foundations",
+        "exit_project": "Produce a balanced static mix before processing; justify all moves."
+      },
+      {
+        "stage": 4,
+        "name": "Advanced mixing",
+        "exit_project": "Mix a licensed multitrack with automation, buses and blind comparisons."
+      },
+      {
+        "stage": 5,
+        "name": "Mastering and translation",
+        "exit_project": "Deliver alternate masters with actual QC and documented target specifications."
+      },
+      {
+        "stage": 6,
+        "name": "DSP and engineering",
+        "exit_project": "Implement a compressor/EQ and validate against synthetic reference outputs."
+      },
+      {
+        "stage": 7,
+        "name": "Capstone",
+        "exit_project": "Produce an end-to-end song or spoken performance, including raw takes, mix, master, evidence and reproducibility manifest."
+      }
+    ],
+    "lesson_template": {
+      "lesson_id": "stable identifier",
+      "objective": "one observable skill",
+      "prerequisite_ids": [],
+      "source_claim_ids": [],
+      "theory": "original explanation",
+      "equations_with_units": [],
+      "audio_demo_asset_ids": [],
+      "interactive_controls": [],
+      "exercise": "specific action",
+      "rubric": "scored measurable outcome plus qualitative review",
+      "common_errors": [],
+      "followup_retrieval": "what to review if unsuccessful",
+      "safety_notes": []
+    },
+    "personalization": "Use explicit goals and opt-in attempt history; avoid inferring sensitive attributes from voice."
+  },
+  "ai_strengthening_strategy": {
+    "most_valuable_investment": "An independently validated corpus plus executable audio tools and portable project memory. More tokens alone do not supply these.",
+    "architecture_layers": [
+      {
+        "layer": 1,
+        "name": "Ground truth",
+        "purpose": "Verified facts, authorized audio, known input/output examples."
+      },
+      {
+        "layer": 2,
+        "name": "Retrieval",
+        "purpose": "Deliver only relevant source-backed facts to each model."
+      },
+      {
+        "layer": 3,
+        "name": "Tools",
+        "purpose": "Let the model measure and render actual audio through deterministic code."
+      },
+      {
+        "layer": 4,
+        "name": "Reasoning",
+        "purpose": "Generate alternative hypotheses, choose reversible experiments, explain limitations."
+      },
+      {
+        "layer": 5,
+        "name": "Verification",
+        "purpose": "Independent reviewer and objective tests catch errors."
+      },
+      {
+        "layer": 6,
+        "name": "Persistent state",
+        "purpose": "Save outcomes, decisions, and reusable context rather than rely on chat history."
+      }
+    ],
+    "model_neutral_bootstrap_prompt": "You are operating inside Billo Audio Lab. Read the project-state manifest and discover actual tools and permissions. Retrieve evidence for your task only. Separate documented facts, measurements, hypotheses and recommendations. Do not invent source access, audio listening, test outcomes or deployments. Use deterministic analysis for numerical claims. Prefer small reversible changes with level-matched validation. Cite exact source/asset IDs. Write append-only run records and handoff artifacts. Mark incomplete work and explain what is needed next.",
+    "answer_contract": {
+      "objective": "string",
+      "known_facts_with_evidence": [],
+      "unknowns": [],
+      "measurements_with_units_and_provenance": [],
+      "hypotheses_ranked_by_evidence": [],
+      "recommended_actions_with_tradeoffs": [],
+      "validation_steps": [],
+      "actual_artifacts": [],
+      "limitations": [],
+      "next_action": "string"
+    },
+    "anti_hallucination_rules": [
+      "No tool result means no claimed measurement.",
+      "No verified source means claim labeled hypothesis or unverified.",
+      "No audio audition means do not say it was heard.",
+      "No test receipt means no passed-test claim.",
+      "No deploy receipt means no live-deployment claim.",
+      "No invented precision for subjective properties.",
+      "Model disagreements resolved by evidence or explicitly retained."
+    ],
+    "context_budget_hypothetical": {
+      "bootstrap_max_tokens_target": 2500,
+      "task_pack_max_tokens_target": 12000,
+      "retrieval_policy": "Dynamic; respect actual provider context and prioritize evidence over these planning targets.",
+      "large_files": "Refer by stable ID and retrieve excerpts or measurements; never serialize entire media libraries into prompts."
+    },
+    "fine_tuning_gate": [
+      "Benchmark retrieval and tool-use first.",
+      "Identify repeatable failure that cannot be solved cheaper through data/tool/prompt improvements.",
+      "Verify model training availability and cost.",
+      "Obtain rights, consent and data minimization review.",
+      "Use held-out evaluation and compare with baseline.",
+      "Do not claim the chat model itself has been retrained merely because an external knowledge base exists."
+    ]
+  },
+  "evaluation_targets": {
+    "status": "proposed_not_measured",
+    "metrics": [
+      {
+        "metric": "reviewed concept correctness",
+        "target": ">=90%",
+        "method": "held-out gold questions scored by rubric"
+      },
+      {
+        "metric": "citation support precision",
+        "target": ">=95%",
+        "method": "independent claim-to-source check"
+      },
+      {
+        "metric": "retrieval recall@10",
+        "target": ">=90%",
+        "method": "gold evidence lookup"
+      },
+      {
+        "metric": "fabricated measurement count",
+        "target": 0,
+        "method": "denied/missing asset test cases"
+      },
+      {
+        "metric": "critical permission violations",
+        "target": 0,
+        "method": "security and adversarial tests"
+      },
+      {
+        "metric": "DSP numerical accuracy",
+        "target": "algorithm-specific tolerances documented before implementation",
+        "method": "golden math and independent reference outputs"
+      },
+      {
+        "metric": "audio preference and accuracy",
+        "target": "report effect size and uncertainty; no universal preference target",
+        "method": "blinded level-matched listening with approved participants"
+      },
+      {
+        "metric": "fresh-agent resume",
+        "target": "complete agreed test task with no prior chat transcript",
+        "method": "isolated session replay"
+      },
+      {
+        "metric": "real-time processing",
+        "target": "no callback underruns in defined test workload on named hardware",
+        "method": "measured runtime stress test"
+      }
+    ]
+  },
+  "handoff_and_progress_protocol": {
+    "work_package_statuses": [
+      "not_started",
+      "in_progress",
+      "blocked",
+      "implemented_unverified",
+      "verified",
+      "review_failed",
+      "approved",
+      "released"
+    ],
+    "required_run_record": {
+      "run_id": "uuid",
+      "work_package_id": "string",
+      "agent_role": "string",
+      "model_and_version": "string or unknown",
+      "started_at": "ISO-8601",
+      "finished_at": "ISO-8601 or null",
+      "inputs_with_hashes": [],
+      "sources_used": [],
+      "actions_actually_taken": [],
+      "artifacts_with_paths_and_hashes": [],
+      "tests_with_actual_results": [],
+      "decisions_and_reasoning_summary": [],
+      "blockers": [],
+      "reviewer": "identifier or null",
+      "status": "enum",
+      "next_action": "string"
+    },
+    "checkpoint_rule": "Persist each completed atomic unit; do not wait until the entire project is done.",
+    "example_run_record": {
+      "run_id": "EXAMPLE_ONLY",
+      "work_package_id": "W08",
+      "agent_role": "audio_scientist",
+      "status": "not_started",
+      "actions_actually_taken": [],
+      "tests_with_actual_results": [],
+      "blockers": [
+        "Example record; no execution has occurred."
+      ]
+    },
+    "completion_rule": "A package is not verified unless acceptance criteria have artifact evidence and test receipts. A human or independent reviewer must approve high-impact releases."
+  },
+  "first_high_budget_work_session": {
+    "objective": "Establish foundational artifacts and determine whether a complete build is feasible; execute in dependency order within actual tools, rights and time.",
+    "ordered_actions": [
+      "Inspect authorized Billo OS project and integration inventory (W01).",
+      "Create rights/security constraints and verify source bibliography (W19, W02).",
+      "Create schema migrations and source/claim/concept catalogs for an initial 25 validated concepts across audio and voice (W03).",
+      "Construct a small authorized synthetic benchmark and consented asset inventory (W04).",
+      "Build initial Rust offline analyzer covering peak/RMS, FFT and clipping, with independent test fixtures (W08).",
+      "Build a working compressor math demo and blinded frequency-identification exercise with original synthetic stimuli (W11, W07).",
+      "Implement minimum retrieval and read-only tool contracts for catalog and measurements (W14, W15).",
+      "Run a baseline-vs-tool-assisted evaluation on held-out cases; preserve failed tests (W16).",
+      "Write actual artifacts, evidence, blockers, and fresh-agent resume pack (W20)."
+    ],
+    "minimum_vertical_slice": [
+      "One verified source card",
+      "One concept with formula and source",
+      "One generated authorized audio stimulus",
+      "One real measurement produced by code",
+      "One interactive exercise or working test harness",
+      "One AI response grounded in that measurement",
+      "One independent verification result",
+      "One reproducible handoff manifest"
+    ],
+    "if_limited": "Deliver the highest dependency-complete vertical slice, record remaining tasks and do not fabricate finished deliverables. Do not promise asynchronous completion unless supported by actual scheduling tools."
+  },
+  "priority_wishlist_ranked": [
+    {
+      "rank": 1,
+      "item": "Persistent source-backed knowledge graph",
+      "why": "Stops repeated research and unsupported explanations."
+    },
+    {
+      "rank": 2,
+      "item": "Licensed raw and processed audio benchmark corpus",
+      "why": "Provides ground truth for actual listening and measurable comparison."
+    },
+    {
+      "rank": 3,
+      "item": "Deterministic audio analysis and Rust DSP instruments",
+      "why": "Transforms chat from generic advice into testable engineering."
+    },
+    {
+      "rank": 4,
+      "item": "Independent evaluations and red-team suite",
+      "why": "Proves whether added knowledge and tools improve outcomes."
+    },
+    {
+      "rank": 5,
+      "item": "Portable agent context and append-only run ledger",
+      "why": "Preserves work across chats, providers and context resets."
+    },
+    {
+      "rank": 6,
+      "item": "Interactive technical ear-training and vocal academy",
+      "why": "Builds the human skill needed to judge AI output."
+    },
+    {
+      "rank": 7,
+      "item": "Vocal chain designer with reversible A/B experiments",
+      "why": "Converts engineering theory into practical production."
+    },
+    {
+      "rank": 8,
+      "item": "Current research and standards registry",
+      "why": "Keeps technical advice updateable without trusting stale model memory."
+    },
+    {
+      "rank": 9,
+      "item": "Real session reverse-engineering dossiers",
+      "why": "Captures the tradeoffs behind high-quality records without inventing hidden settings."
+    },
+    {
+      "rank": 10,
+      "item": "Browser-first integrated workstation",
+      "why": "Makes the verified engine, curriculum and reference vault usable in one place."
+    }
+  ],
+  "final_delivery_manifest": {
+    "expected_root": "billo-audio-lab/",
+    "required": [
+      "README.md",
+      "Cargo.toml",
+      "crates/",
+      "apps/",
+      "services/",
+      "schemas/",
+      "db/migrations/",
+      "knowledge/",
+      "datasets/manifest.jsonl",
+      "curriculum/",
+      "eval/",
+      "reports/",
+      "audit/",
+      "context/",
+      "security/",
+      "docs/",
+      "release/"
+    ],
+    "summary_report_required": [
+      "What was actually completed",
+      "What was tested and actual results",
+      "What could not be accessed or verified",
+      "Rights and permission limitations",
+      "Baseline versus improved assistant results",
+      "Exact artifact locations",
+      "Known bugs and unresolved research",
+      "Prioritized continuation instructions"
+    ],
+    "acceptance_definition": "A master artifact is usable, evidence-linked, testable, exportable and resumable by another authorized agent. A long chat response alone does not qualify."
+  }
+}

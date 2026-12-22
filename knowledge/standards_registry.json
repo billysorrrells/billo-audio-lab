@@ -1,0 +1,61 @@
+{
+  "as_of": "2026-12-13",
+  "standards": [
+    {
+      "id": "std-itu-bs1770-5",
+      "name": "Algorithms to measure audio programme loudness and true-peak audio level",
+      "revision": "BS.1770-5 (11/2023)",
+      "status": "In force (Main)",
+      "scope": "K-weighting, gated loudness (LUFS), and true-peak measurement",
+      "verified_at": "2026-12-13",
+      "url": "https://www.itu.int/rec/R-REC-BS.1770",
+      "notes": "True peak requires 4x oversampled reconstruction per Annex 2 (or equivalent/better)."
+    },
+    {
+      "id": "std-ebu-r128-v5",
+      "name": "Loudness normalisation and permitted maximum level of audio signals",
+      "revision": "R 128 version 5.0 (2023-11)",
+      "status": "Current",
+      "scope": "Programme loudness -23 LUFS; descriptors Loudness Range and Maximum True Peak Level",
+      "verified_at": "2026-12-13",
+      "url": "https://tech.ebu.ch/publications/r128",
+      "notes": "Maximum True Peak Level = -1 dBTP."
+    },
+    {
+      "id": "std-ebu-tech3343-v4",
+      "name": "Practical guidelines for EBU R 128 (Loudness)",
+      "revision": "Tech 3343 version 4.0 (2023-11)",
+      "status": "Current",
+      "scope": "How to switch levelling from peak to loudness normalisation",
+      "verified_at": "2026-12-13",
+      "url": "https://tech.ebu.ch/publications/tech3343",
+      "notes": ""
+    },
+    {
+      "id": "std-atsc-a85-2026-07",
+      "name": "Techniques for Establishing and Maintaining Audio Loudness for Digital Television",
+      "revision": "A/85:2026-07 (approved 2026-07-08)",
+      "status": "Current",
+      "scope": "US broadcast/TV loudness control, production and delivery",
+      "verified_at": "2026-12-13",
+      "url": "https://www.atsc.org/atsc-documents/type/1-0-recommended-practices/",
+      "notes": "First comprehensive revision since 2013."
+    }
+  ],
+  "platform_specs_unverified": [
+    {
+      "id": "spec-spotify-loudness-unverified",
+      "platform": "Spotify",
+      "commonly_cited_targets": "integrated -14 LUFS; -2 dBTP ceiling for loud masters",
+      "verified": false,
+      "note": "Third-party sources only this session; verify against official Spotify loudness guidance before using as a delivery spec."
+    },
+    {
+      "id": "spec-apple-loudness-unverified",
+      "platform": "Apple Music",
+      "commonly_cited_targets": "integrated -16 LUFS; -1 dBTP (Apple Digital Masters / Sound Check)",
+      "verified": false,
+      "note": "Third-party sources only this session; verify against official Apple mastering guidance before using as a delivery spec."
+    }
+  ]
+}

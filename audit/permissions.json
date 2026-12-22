@@ -1,0 +1,20 @@
+{
+  "as_of": "2026-12-13",
+  "policy": "least privilege; no plaintext secrets in artifacts; owner-scoped writes inside BILLO",
+  "matrix": [
+    { "surface": "BILLO database (hnzekejoaamsnmtqtwie)", "read": "verified", "write": "verified", "note": "RLS on; new work namespaced as audio_lab / audiolab" },
+    { "surface": "Supabase storage", "read": "verified (plan render URL)", "write": "unverified this session" },
+    { "surface": "GitHub (gh, billysorrrells)", "read": "verified", "write": "not exercised this session (no push/PR created)" },
+    { "surface": "Composio (billysorrells@gmail.com)", "read": "verified (whoami)", "write": "not exercised this session" },
+    { "surface": "Local filesystem (/Users/billysorrells)", "read": "verified", "write": "verified (workspace-write)" },
+    { "surface": "External volumes (Five Drive, Nadji Films)", "read": "mounted, partial", "write": "not attempted" },
+    { "surface": "Audio playback devices", "read": "unavailable", "write": "unavailable" },
+    { "surface": "Staging/production deploy", "read": "unverified", "write": "not authorized" }
+  ],
+  "constraints": [
+    "No plaintext secrets stored in any table, prompt, or artifact.",
+    "Audio assets private by default; no unauthorized redistribution.",
+    "Destructive or costly operations require human approval.",
+    "Never request credentials in chat; use existing secret managers."
+  ]
+}

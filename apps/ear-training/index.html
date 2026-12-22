@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billo Audio Lab — Ear Training</title>
+<style>
+  :root {
+    --bg: #0c0e12;
+    --panel: #161a22;
+    --panel-2: #1e2330;
+    --text: #e8ecf3;
+    --muted: #8b93a5;
+    --accent: #d4af37;
+    --good: #3ecf8e;
+    --bad: #ef5b6a;
+    --border: #262c3a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(1200px 600px at 50% -10%, #1a2030 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 24px;
+  }
+  header { text-align: center; }
+  h1 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+  .sub { margin-top: 6px; color: var(--muted); font-size: 13px; }
+  .sub b { color: var(--accent); font-weight: 600; }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    width: min(560px, 100%);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+  }
+
+  .tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+  .tab {
+    flex: 1; padding: 10px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--panel-2); color: var(--muted); font-weight: 600; cursor: pointer;
+    transition: all .15s ease;
+  }
+  .tab.active { color: var(--text); border-color: var(--accent); background: #241f10; }
+
+  .prompt { text-align: center; font-size: 17px; font-weight: 600; margin-bottom: 16px; }
+
+  .play-row { text-align: center; margin-bottom: 20px; }
+  #play {
+    font-size: 15px; font-weight: 700; padding: 12px 30px; border-radius: 12px;
+    border: none; cursor: pointer; color: #111; background: var(--accent);
+    box-shadow: 0 6px 18px rgba(212,175,55,0.28);
+  }
+  #play:active { transform: translateY(1px); }
+
+  .options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .opt {
+    padding: 14px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--panel-2); color: var(--text); font-size: 15px; font-weight: 600;
+    cursor: pointer; transition: all .15s ease;
+  }
+  .opt:hover { border-color: var(--accent); }
+  .opt.correct { background: var(--good); color: #08130d; border-color: var(--good); }
+  .opt.wrong { background: var(--bad); color: #1c080c; border-color: var(--bad); }
+  .opt:disabled { cursor: default; opacity: .85; }
+
+  .score-row { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; color: var(--muted); font-size: 14px; }
+  .score-row b { color: var(--text); }
+  .meter { flex: 1; margin: 0 12px; height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
+  .meter i { display: block; height: 100%; background: var(--accent); width: 0%; transition: width .3s ease; }
+
+  footer { color: var(--muted); font-size: 12px; text-align: center; max-width: 560px; }
+  kbd { background: var(--panel-2); border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px; font-size: 11px; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Billo Audio Lab · Ear Training</h1>
+    <div class="sub">Work package <b>W07</b> — train the ears, not just the meters.</div>
+  </header>
+
+  <div class="card">
+    <div class="tabs">
+      <button class="tab active" data-mode="freq">Frequency</button>
+      <button class="tab" data-mode="eq">EQ Bands</button>
+    </div>
+
+    <div class="prompt" id="prompt">Identify the frequency</div>
+
+    <div class="play-row">
+      <button id="play">▶ Play tone</button>
+    </div>
+
+    <div class="options" id="options"></div>
+
+    <div class="score-row">
+      <span>Score <b id="score">0 / 0</b></span>
+      <span class="meter"><i id="meter"></i></span>
+      <span><b id="pct">—</b></span>
+    </div>
+  </div>
+
+  <footer>
+    <kbd>Space</kbd> replay &nbsp;·&nbsp; <kbd>1</kbd>–<kbd>6</kbd> answer &nbsp;·&nbsp; 100% deterministic Web Audio (no files, no network).
+  </footer>
+
+<script>
+(() => {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AC();
+
+  const FREQS = [125, 250, 500, 1000, 2000, 4000];
+  const EQ = [
+    { label: "Low · 200 Hz", fc: 200 },
+    { label: "Low-mid · 500 Hz", fc: 500 },
+    { label: "High-mid · 2 kHz", fc: 2000 },
+    { label: "High · 6 kHz", fc: 6000 },
+  ];
+
+  let mode = "freq";
+  let answer = 0;          // index into FREQS or EQ
+  let score = { correct: 0, total: 0 };
+  let locked = false;
+  let noiseBuf = null;
+
+  const $ = (id) => document.getElementById(id);
+  const optionsEl = $("options");
+
+  function pinkNoise() {
+    if (noiseBuf) return noiseBuf;
+    const len = ctx.sampleRate * 2;
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0;
+    for (let i = 0; i < len; i++) {
+      const w = Math.random() * 2 - 1;
+      b0 = 0.99765 * b0 + w * 0.0990460;
+      b1 = 0.96300 * b1 + w * 0.2965164;
+      b2 = 0.57000 * b2 + w * 1.0526913;
+      d[i] = (b0 + b1 + b2 + w * 0.1848) * 0.25;
+    }
+    noiseBuf = buf;
+    return buf;
+  }
+
+  function playTone(freq) {
+    const t = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    osc.type = "sine";
+    osc.frequency.value = freq;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.4, t + 0.02);
+    g.gain.setValueAtTime(0.4, t + 0.85);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.0);
+    osc.connect(g).connect(ctx.destination);
+    osc.start(t); osc.stop(t + 1.05);
+  }
+
+  function playEq(fc) {
+    const src = ctx.createBufferSource();
+    src.buffer = pinkNoise(); src.loop = true;
+    const bp = ctx.createBiquadFilter();
+    bp.type = "peaking"; bp.frequency.value = fc; bp.gain.value = 9; bp.Q.value = 1;
+    const g = ctx.createGain();
+    const t = ctx.currentTime;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.35, t + 0.02);
+    g.gain.setValueAtTime(0.35, t + 1.5);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.7);
+    src.connect(bp).connect(g).connect(ctx.destination);
+    src.start(t); src.stop(t + 1.75);
+  }
+
+  function play() {
+    if (mode === "freq") playTone(FREQS[answer]);
+    else playEq(EQ[answer].fc);
+  }
+
+  function newQuestion() {
+    locked = false;
+    if (mode === "freq") {
+      answer = (Math.random() * FREQS.length) | 0;
+      $("prompt").textContent = "Identify the frequency";
+    } else {
+      answer = (Math.random() * EQ.length) | 0;
+      $("prompt").textContent = "Which band is boosted?";
+    }
+    renderOptions();
+  }
+
+  function renderOptions() {
+    const items = mode === "freq"
+      ? FREQS.map((f, i) => ({ label: f >= 1000 ? (f / 1000) + " kHz" : f + " Hz", idx: i }))
+      : EQ.map((e, i) => ({ label: e.label, idx: i }));
+    optionsEl.innerHTML = "";
+    items.forEach((it, n) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.textContent = it.label;
+      b.dataset.key = n + 1;
+      b.onclick = () => choose(it.idx, b);
+      optionsEl.appendChild(b);
+    });
+  }
+
+  function choose(idx, el) {
+    if (locked) return;
+    locked = true;
+    const correct = idx === answer;
+    score.total++;
+    if (correct) score.correct++;
+    // highlight
+    const all = [...optionsEl.children];
+    all[answer].classList.add("correct");
+    if (!correct) el.classList.add("wrong");
+    all.forEach((x) => (x.disabled = true));
+    updateScore();
+    setTimeout(() => { all.forEach((x) => (x.disabled = false)); newQuestion(); }, 950);
+  }
+
+  function updateScore() {
+    $("score").textContent = `${score.correct} / ${score.total}`;
+    const pct = score.total ? Math.round((score.correct / score.total) * 100) : null;
+    $("pct").textContent = pct === null ? "—" : pct + "%";
+    $("meter").style.width = (pct ?? 0) + "%";
+  }
+
+  document.querySelectorAll(".tab").forEach((t) => {
+    t.onclick = () => {
+      document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
+      t.classList.add("active");
+      mode = t.dataset.mode;
+      score = { correct: 0, total: 0 };
+      updateScore();
+      newQuestion();
+    };
+  });
+
+  $("play").onclick = () => { ctx.resume && ctx.resume(); play(); };
+
+  window.addEventListener("keydown", (e) => {
+    if (e.code === "Space") { e.preventDefault(); ctx.resume && ctx.resume(); play(); }
+    const n = parseInt(e.key, 10);
+    if (n >= 1 && n <= 6 && !locked) choose(n - 1, optionsEl.children[n - 1]);
+  });
+
+  newQuestion();
+})();
+</script>
+</body>
+</html>

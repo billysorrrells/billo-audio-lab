@@ -1,40 +1,39 @@
 {
   "project": "billo-audio-lab",
-  "as_of": "2026-12-13",
-  "status": "vertical_slice_implemented_and_reference_validated",
+  "as_of": "2026-12-22",
+  "status": "vertical_slice_complete_unverified",
   "completed": [
-    "Rust core: WAV PCM16/24/32 + float32, peak/RMS/DC/crest/clipping/silence, FFT spectrum, centroid",
-    "BS.1770-4 K-weighting + gating: integrated, momentary max, short-term max",
-    "4x polyphase true-peak estimate",
-    "11 unit tests passing",
-    "CLI analyze v0.2 JSON",
-    "3 JSON schemas",
-    "10 concept cards",
-    "10 gold eval cases + eval harness",
-    "FTS5 retrieval index + search CLI",
-    "audio_lab schema (10 tables) + 8 seeded concepts in BILLO",
-    "browser analyzer with LUFS + true peak, deployed"
+    "Rust measurement crate (WAV PCM16/24/32 + f32, peak/RMS/DC/crest, clipping/silence, radix-2 FFT, BS.1770-style gated loudness, 4x polyphase true peak) — 11 tests",
+    "Rust DSP crate billo-dsp (gain, mid/side, RBJ EQ peaking/shelves/lowpass/highpass, feed-forward compressor soft/hard knee + attack/release, lookahead limiter, tanh saturator) — 11 tests",
+    "compressor transfer-curve demo (examples/compressor_demo.rs)",
+    "25 concept cards + 16 verified sources seeded into BILLO audio_lab",
+    "W01 audit files; W02 bibliography (10 books + 3 standards, edition/ISBN verified)",
+    "10 gold eval cases (W16 harness)",
+    "ear-training web lab (apps/ear-training) + browser analyzer (apps/audio-lab)",
+    "datasets manifest + rights for 3 synthetic fixtures (W04)",
+    "GitHub repo billysorrrells/billo-audio-lab live; Google Drive + BILLO backups"
   ],
   "tested": [
-    "cargo test: 11 passed, 0 failed",
-    "sine1k integrated -27.09 vs ffmpeg -27.1",
-    "gate fixture integrated -9.36 vs ffmpeg -9.4",
-    "true peak -24.07 vs ffmpeg -24.1; -6.01 vs -6.0",
-    "retrieval queries return expected concept ids",
-    "browser page: zero console errors"
+    "cargo test: 22 passed, 0 failed",
+    "compressor demo transfer curve (4:1 slope verified)",
+    "analyze CLI on 3 fixtures (sine/silence/clip)"
   ],
   "not_verified": [
+    "BS.1770 loudness conformance (validated vs ffmpeg only, not official ITU signals)",
+    "true-peak conformance",
+    "ear-training in a real browser",
+    "independent expert review (W16)"
+  ],
+  "blocked": [
+    "licensed benchmark audio (rights)",
     "official ITU conformance signals",
-    "certified true-peak meter",
-    "licensed benchmark corpus",
-    "model-based eval scores",
-    "hosted retrieval service"
+    "independent expert review"
   ],
   "next": [
-    "acquire official BS.1770 test signals",
-    "add LRA and momentary/short-term time series",
-    "seed claims/sources tables",
-    "licensed corpus + rights records",
-    "hosted retrieval + agent API"
+    "host + browser-test the ear-training lab",
+    "independent eval of gold cases",
+    "source ITU conformance signals",
+    "acquire licensed corpus",
+    "AudioWorklet real-time DSP path"
   ]
 }

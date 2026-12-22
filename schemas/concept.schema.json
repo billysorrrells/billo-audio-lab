@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://billo.audio/schemas/concept.schema.json",
+  "title": "BilloConceptCard",
+  "type": "object",
+  "required": ["id", "label", "definition", "equations", "source_refs", "version"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^c-[a-z0-9-]+$" },
+    "label": { "type": "string" },
+    "definition": { "type": "string" },
+    "equations": { "type": "array", "items": { "type": "string" } },
+    "why": { "type": "string" },
+    "hear": { "type": "string" },
+    "measure": { "type": "string" },
+    "fix": { "type": "string" },
+    "failure_modes": { "type": "array", "items": { "type": "string" } },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["work", "locator", "verified"],
+        "properties": {
+          "work": { "type": "string" },
+          "locator": { "type": "string" },
+          "verified": { "type": "boolean" }
+        }
+      }
+    },
+    "version": { "type": "string" }
+  }
+}

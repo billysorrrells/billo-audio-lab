@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://billo.audio/schemas/chain_graph.schema.json",
+  "title": "BilloChainGraph",
+  "type": "object",
+  "required": ["version", "nodes", "edges"],
+  "properties": {
+    "version": { "type": "string" },
+    "target_role": { "type": "string" },
+    "sample_rate_hz": { "type": "integer", "minimum": 1 },
+    "channel_layout": { "type": "string", "enum": ["mono", "stereo"] },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string" },
+          "params": { "type": "object" },
+          "bypass": { "type": "boolean" },
+          "wet_dry": { "type": "number", "minimum": 0, "maximum": 1 },
+          "latency_samples": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to"],
+        "properties": {
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "kind": { "type": "string", "enum": ["audio", "send", "sidechain"] }
+        }
+      }
+    }
+  }
+}

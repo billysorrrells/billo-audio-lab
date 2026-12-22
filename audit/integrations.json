@@ -1,0 +1,47 @@
+{
+  "as_of": "2026-12-13",
+  "audit_status": "partial",
+  "scope_note": "Mixing-side inventory (Beat Lab KB, engineer chains, Mutant catalog, master jobs, stems) was completed in a prior session and is carried forward unmodified. This pass reconciles the repo/backup claims and marks studio items unverifiable from this session.",
+  "verified": {
+    "database": {
+      "project": "BILLO (ref hnzekejoaamsnmtqtwie)",
+      "audio_lab_schema": ["sources","claims","concepts","assets","measurements","chains","experiments","runs","artifacts","decisions"],
+      "audiolab_schema": ["plan_docs","work_packages","plan_items","agent_runs"],
+      "single_project_rule": "respected — new work landed inside BILLO, not a new project"
+    },
+    "repos": [
+      { "name": "billotech", "remote": "https://github.com/billysorrrells/billotech.git", "local": "/Users/billysorrells/billotech", "verified": true }
+    ],
+    "auth": [
+      { "service": "Supabase (billo-supabase MCP)", "verified": true },
+      { "service": "Composio", "account": "billysorrells@gmail.com", "verified": true },
+      { "service": "GitHub CLI (gh)", "account": "billysorrrells", "verified": true }
+    ],
+    "local_dirs": [
+      { "path": "/Users/billysorrells/billo-audio-lab", "role": "Audio Lab project root", "verified": true },
+      { "path": "/Users/billysorrells/BilloOS", "role": "working directory, NOT a git repo (contains unrelated basketball/video repos)", "verified": true }
+    ]
+  },
+  "not_found": [
+    { "item": "GitHub repo billo-os", "expected": "https://github.com/billysorrrells/billo-os", "finding": "gh repo view / search does not resolve it under billysorrrells; only billotech matches." },
+    { "item": "GitHub repo billo-master", "expected": "Rust DSP engine repo", "finding": "not on GitHub under billysorrrells; not found locally (mdfind + find depth 10) or on mounted volumes." },
+    { "item": "billo-master src/dsp.rs", "finding": "no dsp.rs file found on home or mounted volumes." },
+    { "item": "billo-radio-mix skill (live local)", "finding": "found only as a backup under /Volumes/Five Drive/Mac-Offload-2026-12-09/.../skills/billo-radio-mix." }
+  ],
+  "backups_only": [
+    { "item": "billo-os", "locations": ["/Volumes/Five Drive/BilloOS_Offload/BILLO_SESSION_2026-10-25/local-data/code/billo-os","/Volumes/Five Drive/Mac-Offload-2026-12-09/Billo/billo-os","/Volumes/Five Drive/BSE_BACKUP_2026-12-09/copy-1/Billo/billo-os"], "note": "directory backups, NOT git repositories, no audio-lab plan/branch present." }
+  ],
+  "unavailable_this_session": [
+    "DAWs (which DAWs, versions)",
+    "Rooms (dimensions, treatment, measurement)",
+    "Devices (interfaces, monitors, mics)",
+    "Billo Sound live deck state"
+  ],
+  "discrepancies": [
+    {
+      "prior_claim": "plan backed up to GitHub on a new branch of billo-os (billysorrrells/billo-os, branch audio-lab-master-plan-2026-12-13)",
+      "finding": "billo-os does not resolve on GitHub under billysorrrells. The backup claim is UNVERIFIED and appears not to have occurred under this account; the plan file is instead confirmed only in BILLO (audiolab.plan_docs) and Supabase storage.",
+      "recommendation": "If a GitHub backup is desired, create/confirm the target repo and re-run the backup."
+    }
+  ]
+}

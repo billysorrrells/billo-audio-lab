@@ -1,0 +1,41 @@
+{
+  "as_of": "2026-12-13",
+  "gaps": [
+    {
+      "id": "gap-platform-specs-official",
+      "topic": "Platform delivery specifications (Spotify, Apple Music)",
+      "detail": "-14/-2 dBTP (Spotify) and -16/-1 dBTP (Apple) are widely cited but were NOT verified against an official platform document this session. They are recorded as unverified in standards_registry.json.",
+      "action": "Locate and cite dated official Spotify and Apple loudness/mastering pages; record exact revision."
+    },
+    {
+      "id": "gap-single-source-isbns",
+      "topic": "ISBN single-source verification",
+      "detail": "Each book ISBN was verified against one library catalog / publisher page / Google Books entry. No second independent cross-check was run for most entries.",
+      "action": "Cross-check each ISBN against a second independent catalog before publishing a citable bibliography."
+    },
+    {
+      "id": "gap-aes-elybrary",
+      "topic": "AES E-Library and standards documents",
+      "detail": "AES E-Library papers and AES loudness/acoustics standards were named in the plan but not searched this session.",
+      "action": "Search AES E-Library for measurement/psychoacoustics primary sources; record DOIs."
+    },
+    {
+      "id": "gap-spatial-audio-docs",
+      "topic": "Current spatial / immersive audio documentation",
+      "detail": "Named in the plan's W02 scope; not yet researched or dated this session.",
+      "action": "Locate dated official immersive/spatial delivery documentation (e.g., Apple Spatial, Dolby Atmos Music) with revision numbers."
+    },
+    {
+      "id": "gap-book-page-locators",
+      "topic": "Chapter/page-level locators for book-sourced claims",
+      "detail": "Concept cards citing books are marked verified:false because chapter/page locators were not confirmed.",
+      "action": "Confirm chapter/section locators against the actual editions before promoting any book-sourced claim to verified:true."
+    },
+    {
+      "id": "gap-corey-print-isbn",
+      "topic": "Jason Corey 2nd edition print ISBN",
+      "detail": "Sources listed both 978-1-138-84594-7 and 978-1-138-20142-2 with hardback/paperback attribution varying between catalogs.",
+      "action": "Resolve the hardback/paperback ISBN mapping from the publisher directly."
+    }
+  ]
+}
